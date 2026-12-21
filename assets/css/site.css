@@ -348,7 +348,7 @@ html.menu-open .oc__panel { transform: none; }
 html:not(.nav-hidden) .subnav { top: 72px; }
 .subnav__in { display: flex; align-items: center; gap: 24px; height: 60px; }
 .subnav__name { font: 600 16px/1 var(--font); white-space: nowrap; }
-.subnav__links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-right: auto; }
+.subnav__links { position: relative; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-right: auto; }
 .subnav__links::-webkit-scrollbar { display: none; }
 .subnav__links a { padding: 8px 12px; font-size: 15px; font-weight: 500; color: var(--mute); white-space: nowrap; border-bottom: 2px solid transparent; transition: color .18s; }
 .subnav__links a:hover { color: var(--ink); }
