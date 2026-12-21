@@ -245,7 +245,7 @@ function page({ file, title, desc, active, body, solid = false, extraHead = '', 
 <meta name="theme-color" content="#16181b">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Instrument+Serif&display=swap">
 <link rel="stylesheet" href="assets/css/site.css?v=${V}">
 ${extraHead}
 <script>document.documentElement.classList.replace('no-js','js')</script>
