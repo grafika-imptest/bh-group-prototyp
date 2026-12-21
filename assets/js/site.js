@@ -52,33 +52,6 @@
 		if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (userPaused) return; if (e[0].isIntersecting) vid.play().catch(function () {}); else vid.pause(); }).observe(vid);
 	}
 
-	/* --- Animace při scrollu + počítadla */
-	var rv = $$('.rv');
-	if ('IntersectionObserver' in window && !reduce) {
-		var io = new IntersectionObserver(function (es) {
-			es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-		}, { rootMargin: '0px 0px -8% 0px' });
-		rv.forEach(function (el) { io.observe(el); });
-	} else rv.forEach(function (el) { el.classList.add('is-in'); });
-
-	$$('[data-count]').forEach(function (el) {
-		var raw = el.getAttribute('data-count');
-		var target = parseFloat(raw.replace(',', '.'));
-		var dec = (raw.split(',')[1] || '').length;
-		if (reduce || isNaN(target)) return;
-		el.textContent = (0).toFixed(dec).replace('.', ',');
-		var co = new IntersectionObserver(function (es) {
-			if (!es[0].isIntersecting) return; co.disconnect();
-			var t0 = performance.now(), dur = 1600;
-			(function tick(t) {
-				var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3);
-				el.textContent = (target * k).toFixed(dec).replace('.', ',');
-				if (k < 1) requestAnimationFrame(tick); else el.textContent = raw;
-			})(t0);
-		}, { threshold: .6 });
-		co.observe(el);
-	});
-
 	/* --- Filtr projektů podle lokality (+ parametr z rychlého vyhledávání) */
 	$$('[data-filter]').forEach(function (group) {
 		var list = $(group.getAttribute('data-filter'));
@@ -258,7 +231,7 @@
 			$('#um-plan').innerHTML = plan(u);
 			$('#um-body').innerHTML =
 				'<span class="st st--' + u.st + '">' + u.stName + '</span>' +
-				'<div><span class="eyebrow">Vila Aura · ' + u.code + '</span><h2 class="h2" id="um-t" style="margin-top:10px">Byt ' + u.n + ' <em>' + u.disp + '</em></h2></div>' +
+				'<div><span class="eyebrow">Vila Aura · ' + u.code + '</span><h2 class="h2" id="um-t" style="margin-top:10px">Byt ' + u.n + ', ' + u.disp + '</h2></div>' +
 				'<dl class="specs"><div><dt>Podlaží</dt><dd>' + u.floorName + '</dd></div><div><dt>Plocha</dt><dd>' + String(u.area).replace('.', ',') + ' m²</dd></div><div><dt>Venkovní plocha</dt><dd>' + u.extra + '</dd></div><div><dt>Příslušenství</dt><dd>Sklep, garážové stání</dd></div><div><dt>Vytápění</dt><dd>Tepelné čerpadlo, podlahové</dd></div><div><dt>Energetická třída</dt><dd>A</dd></div></dl>' +
 				'<div><span class="small muted">Cena vč. DPH</span><div class="price">' + u.priceText + '</div></div>' +
 				'<div class="hero__acts"><a class="btn btn--gold" href="#kontakt-form" data-close data-interest="' + u.n + '">Mám zájem o byt</a><a class="btn btn--line" href="#" onclick="return false">Stáhnout PDF</a></div>' +
