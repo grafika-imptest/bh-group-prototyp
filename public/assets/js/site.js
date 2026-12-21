@@ -267,7 +267,7 @@
 			es.forEach(function (e) {
 				if (!e.isIntersecting) return;
 				subLinks.forEach(function (a) { a.classList.remove('is-on'); });
-				var a = map[e.target.id]; if (a) { a.classList.add('is-on'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+				var a = map[e.target.id]; if (a) { a.classList.add('is-on'); var bar = a.parentNode; if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
 			});
 		}, { rootMargin: '-45% 0px -50% 0px' });
 		Object.keys(map).forEach(function (id) { so.observe(document.getElementById(id)); });
