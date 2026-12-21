@@ -316,7 +316,7 @@ function investBand() {
 				<div class="hero__acts"><a class="btn btn--gold" href="pro-investory.html">Pro investory ${I.arrow}</a><a class="btn btn--light" href="pro-investory.html#kontakt-form">Domluvit schůzku</a></div>
 				<p class="fineprint">Cílené zhodnocení není zaručené. Hodnota investice může kolísat. Prototyp — údaje jsou ilustrativní.</p>
 			</div>
-			<div class="invest__img">${img('invest-2.jpg', 'Schůzka s investorem v historickém interiéru')}</div>
+			<div class="invest__img">${img('invest-2.jpg', 'Rozhovor nad půdorysy v rekonstruovaném činžovním bytě')}</div>
 		</div>
 	</div>
 </section>`;
