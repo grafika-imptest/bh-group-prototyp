@@ -138,12 +138,12 @@ function header(active, { solid = false } = {}) {
 </div>`;
 }
 
-function leadForm(title = 'Máte zájem? <em>Ozveme se vám.</em>', perex = 'Vyplňte pár údajů a do jednoho pracovního dne se vám ozve člověk z našeho týmu — ne automat.', person = ['Marek Horák', 'Vedoucí akvizic a prodeje'], presetType = '') {
+function leadForm(title = 'Máte zájem? Ozveme se vám.', perex = 'Vyplňte pár údajů a do jednoho pracovního dne se vám ozve člověk z našeho týmu — ne automat.', person = ['Marek Horák', 'Vedoucí akvizic a prodeje'], presetType = '') {
 	const types = ['Byt', 'Dům', 'Komerční prostor', 'Investice do fondu'];
 	return `
 <section class="sec" id="kontakt-form" aria-labelledby="lf-h">
 	<div class="w">
-		<div class="lead-box rv">
+		<div class="lead-box">
 			<div class="lead-box__aside on-dark">
 				<span class="eyebrow">Kontakt</span>
 				<h2 class="h2" id="lf-h">${title}</h2>
@@ -191,7 +191,7 @@ function leadForm(title = 'Máte zájem? <em>Ozveme se vám.</em>', perex = 'Vyp
 						<div class="field"><label for="f-date">Preferovaný termín</label><input id="f-date" name="date" type="date"></div>
 					</div>
 					<div class="field"><label for="f-msg">Zpráva</label><textarea id="f-msg" name="msg" placeholder="Zajímá vás něco konkrétního?"></textarea></div>
-					<div class="field"><label class="check"><input type="checkbox" name="gdpr" required><span>Souhlasím se <a href="#">zpracováním osobních údajů</a>.</span></label><span class="err">Bez souhlasu vás nemůžeme kontaktovat.</span></div>
+					<div class="field"><label class="check"><input type="checkbox" name="gdpr" required><span>Souhlasím se <a href="https://bh-group.imptest.cz/zpracovani-osobnich-udaju" target="_blank" rel="noopener">zpracováním osobních údajů</a>.</span></label><span class="err">Bez souhlasu vás nemůžeme kontaktovat.</span></div>
 				</fieldset>
 				<div class="done" role="status">
 					<div class="done__i">${I.check}</div>
@@ -215,7 +215,6 @@ const footer = () => `
 			<div class="foot__brand">
 				<img src="assets/img/logo-light.png" alt="BH Group" loading="lazy">
 				<p>Hledáme nemovitosti s potenciálem a vracíme jim nový život. Stavíme s respektem k historii — v Praze, Plzni a na horách.</p>
-				<div class="social"><a href="#" aria-label="LinkedIn">${I.in}</a><a href="#" aria-label="Facebook">${I.fb}</a><a href="#" aria-label="Instagram">${I.ig}</a></div>
 			</div>
 			<div><h4>Projekty</h4><ul>${PROJECTS.map((p) => `<li><a href="${p.url}"${p.internal ? '' : ' target="_blank" rel="noopener"'}>${p.name}</a></li>`).join('')}</ul></div>
 			<div><h4>BH Group</h4><ul>${NAV.slice(3).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="projekty.html#faq">Časté dotazy</a></li></ul></div>
@@ -228,7 +227,7 @@ const footer = () => `
 		</div>
 		<div class="foot__bottom">
 			<span>© 2026 BH Group. Všechna práva vyhrazena.</span>
-			<nav><a href="#">Zpracování osobních údajů</a><a href="#">Cookies</a><a href="https://www.impnet.cz/" target="_blank" rel="noopener">Web: IMPnet</a></nav>
+			<nav><a href="https://bh-group.imptest.cz/zpracovani-osobnich-udaju" target="_blank" rel="noopener">Zpracování osobních údajů</a><a href="https://www.impnet.cz/" target="_blank" rel="noopener">Web: IMPnet</a></nav>
 		</div>
 	</div>
 </footer>
@@ -246,7 +245,7 @@ function page({ file, title, desc, active, body, solid = false, extraHead = '', 
 <meta name="theme-color" content="#16181b">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css?v=${V}">
 ${extraHead}
 <script>document.documentElement.classList.replace('no-js','js')</script>
@@ -276,29 +275,27 @@ function projectCard(p, variant = '', i = 0) {
 	const target = p.internal ? '' : ' target="_blank" rel="noopener"';
 	const free = UNITS.filter((u) => u.st === 'free').length;
 	return `
-<article class="pcard ${variant} rv" style="--d:${(i % 3) * 0.08}s" data-city="${p.city}">
+<article class="pcard ${variant}" data-city="${p.city}">
 	<div class="pcard__img">${img(p.img, p.name)}
-		<div class="pcard__badges"><span class="badge"><i></i>${p.status}</span>${p.internal ? '<span class="badge badge--gold">Nový projekt</span>' : ''}</div>
 	</div>
 	<div class="pcard__body">
-		<span class="pcard__loc">${I.pin}${p.loc}</span>
+		<span class="pcard__meta"><span>${p.loc}</span><span>${p.status}</span></span>
 		<h3 class="pcard__t"><a class="pcard__link" href="${p.url}"${target}>${p.name}</a></h3>
 		<p class="pcard__claim">${p.claim}</p>
 		${variant === 'pcard--xl' ? `<p class="muted">${p.text}</p>
-		<div class="pcard__units"><div><b>${free}</b><span>volných bytů</span></div><div><b>38–149</b><span>m² plochy</span></div><div><b>${p.from}</b><span>Kč — cena od</span></div></div>` : `<p class="muted small">${p.text}</p>`}
+		<p class="pcard__facts">${free} volných bytů · 38–149 m² · od&nbsp;${p.from.replace(" ", "&nbsp;")}&nbsp;Kč</p>` : `<p class="muted small">${p.text}</p>`}
 		<div class="pcard__foot">
-			<span class="pcard__ext">${p.internal ? 'Detail projektu' : 'Web projektu'}</span>
-			<span class="pcard__go">${p.internal ? I.arrow : I.ext}</span>
+			<span class="pcard__go">${p.internal ? 'Detail projektu' : 'Web projektu'}${p.internal ? I.arrow : I.ext}</span>
 		</div>
 	</div>
 </article>`;
 }
 
-const kpiBlock = (items, cls = '') => `<div class="kpis ${cls}">${items.map(([v, s, l, k]) => `<div class="kpi rv">${k ? `<span class="kpi__k">${k}</span>` : ''}<span class="kpi__v"><span data-count="${v}">${v}</span>${s ? `<small>${s}</small>` : ''}</span><span class="kpi__l">${l}</span></div>`).join('')}</div>`;
+const kpiBlock = (items, cls = '') => `<div class="kpis ${cls}">${items.map(([v, s, l, k]) => `<div class="kpi">${k ? `<span class="kpi__k">${k}</span>` : ''}<span class="kpi__v">${v}${s ? `<small>${s}</small>` : ''}</span><span class="kpi__l">${l}</span></div>`).join('')}</div>`;
 
 function newsCards(list) {
 	return `<div class="news">${list.map((n, i) => `
-	<article class="ncard rv" style="--d:${i * 0.08}s">
+	<article class="ncard">
 		<div class="ncard__img">${img(n.img, '')}</div>
 		<div class="ncard__meta"><b>${n.tag}</b><span>${n.date}</span></div>
 		<h3 class="ncard__t"><a href="aktuality/${n.slug}.html">${n.t}</a></h3>
@@ -310,10 +307,10 @@ function investBand() {
 	return `
 <section class="sec sec--tight">
 	<div class="w">
-		<div class="invest rv">
+		<div class="invest">
 			<div class="invest__body on-dark">
 				<span class="eyebrow">Investiční příležitosti</span>
-				<h2 class="h2">Investujte s námi do hodnoty, <em>která roste</em></h2>
+				<h2 class="h2">Investujte s námi do hodnoty, která roste</h2>
 				<p class="lead">Vaše peníze pracují na rekonstrukcích činžovních domů v centrech měst — přes konkrétní nemovitost, nebo prostřednictvím našeho investičního fondu SICAV.</p>
 				<div class="invest__nums"><div><b class="gold-text">až 8 %</b><span>cílené zhodnocení p.a.</span></div><div><b>1 mil. Kč</b><span>minimální vstup</span></div><div><b>27</b><span>dokončených projektů</span></div></div>
 				<div class="hero__acts"><a class="btn btn--gold" href="pro-investory.html">Pro investory ${I.arrow}</a><a class="btn btn--light" href="pro-investory.html#kontakt-form">Domluvit schůzku</a></div>
@@ -344,7 +341,7 @@ const VALUES = [
 	[I.chart, 'Reálné výnosy', 'Investice do konkrétních domů s jasným výsledkem a pravidelným reportingem.'],
 	[I.shake, 'Partneři, kterým věříme', 'Pracujeme s architekty, památkáři a stavebními firmami, které rozumí trpělivosti.'],
 ];
-const valuesBlock = () => `<div class="vals">${VALUES.map(([i, t, p], k) => `<div class="val rv" style="--d:${k * 0.06}s"><span class="val__i">${i}</span><h3 class="h4">${t}</h3><p>${p}</p></div>`).join('')}</div>`;
+const valuesBlock = () => `<div class="vals">${VALUES.map(([i, t, p], k) => `<div class="val"><span class="val__i">${i}</span><h3 class="h4">${t}</h3><p>${p}</p></div>`).join('')}</div>`;
 
 /* ============================================================== STRÁNKY */
 
@@ -361,7 +358,7 @@ page({
 	<div class="w w--wide hero__in">
 		<div class="hero__copy">
 			<span class="eyebrow">BH Group · developer · Praha &amp; Plzeň</span>
-			<h1 class="h1">Stavíme s respektem <em>k&nbsp;historii</em></h1>
+			<h1 class="h1">Stavíme s respektem k&nbsp;historii</h1>
 			<p class="hero__lead">Hledáme nemovitosti s potenciálem a vracíme jim nový život. Každý projekt je příležitostí zachovat minulost a vytvořit budoucnost.</p>
 			<div class="hero__acts">
 				<a class="btn btn--gold" href="projekty.html">Naše projekty ${I.arrow}</a>
@@ -376,13 +373,13 @@ page({
 			<button class="btn btn--gold srch__go" type="submit">Hledat ${I.arrow}</button>
 		</form>
 	</div>
-	<div class="hero__ctrl"><span class="hero__scroll"><i></i>Scroll</span><button type="button" data-video-toggle aria-label="Pozastavit video">${I.pause}</button></div>
+	<div class="hero__ctrl"><button type="button" data-video-toggle aria-label="Pozastavit video">${I.pause}</button></div>
 </section>
 
 <section class="sec sec--white" aria-labelledby="kpi-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Základní ukazatele</span><h2 class="h2" id="kpi-h">Čísla, která <em>mluví za nás</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Základní ukazatele</span><h2 class="h2" id="kpi-h">Čísla, která mluví za nás</h2></div>
 			<div class="head__aside"><p class="lead">Dvanáct let obnovujeme domy, které by jinak chátraly, a stavíme nové tam, kde dávají smysl. Portfolio roste každý rok — stejně jako důvěra investorů.</p></div>
 		</div>
 		${kpiBlock([['12', 'let', 'na trhu s rezidenčními nemovitostmi'], ['27', '', 'dokončených developerských projektů'], ['2,4', 'mld. Kč', 'hodnota spravovaného majetku'], ['340', '+', 'investorů, kteří nám svěřili prostředky']])}
@@ -392,7 +389,7 @@ page({
 <section class="sec" id="projekty" aria-labelledby="pr-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Portfolio</span><h2 class="h2" id="pr-h">Projekty <em>v prodeji</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Portfolio</span><h2 class="h2" id="pr-h">Projekty v prodeji</h2></div>
 			<div class="head__aside">
 				<p class="lead">Od solitérní vily v Praze po horské apartmány pod Klínovcem. Každý dům má svůj příběh.</p>
 				<div class="chips" role="group" aria-label="Filtr lokality" data-filter="#home-projects">
@@ -411,12 +408,12 @@ page({
 <section class="sec sec--dark" aria-labelledby="aura-h">
 	<div class="w">
 		<div class="split">
-			<div class="split__media rv">${img('aura-g08.jpg', 'Vila Aura — pohled ze zahrady', 'style="aspect-ratio:4/5"')}
-				<div class="split__badge"><b class="gold-text">A</b><span>energetická třída — tepelné čerpadlo + FVE 10,8 kWp</span></div>
+			<div class="split__media">${img('aura-g08.jpg', 'Vila Aura — pohled ze zahrady', 'style="aspect-ratio:4/5"')}
+				<div class="split__badge"><b>A</b><span>energetická třída — tepelné čerpadlo + FVE 10,8 kWp</span></div>
 			</div>
-			<div class="split__body rv" style="--d:.1s">
+			<div class="split__body">
 				<span class="eyebrow">Novinka · Praha 5 – Stodůlky</span>
-				<h2 class="h2" id="aura-h">Vila Aura. <em>Byty s energií přírody.</em></h2>
+				<h2 class="h2" id="aura-h">Vila Aura. Byty s energií přírody.</h2>
 				<p class="lead">Deset bytů od 1+kk po penthouse v solitérní vile na okraji Prokopského údolí. Každý byt má vlastní vstup, sklep a garážové stání, přízemní byty i zahradu.</p>
 				<ul class="ticks" style="color:#ddd6ca"><li>Podlahové vytápění s tepelným čerpadlem v každém bytě</li><li>Fotovoltaika 10,8 kWp a okna s izolačním trojsklem</li><li>Metro B v docházce, do centra za 15 minut</li></ul>
 				<div class="hero__acts"><a class="btn btn--gold" href="vila-aura.html#vyber">Vybrat byt ${I.arrow}</a><a class="btn btn--light" href="vila-aura.html">Detail projektu</a></div>
@@ -428,7 +425,7 @@ page({
 <section class="sec sec--white" aria-labelledby="val-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Proč BH Group</span><h2 class="h2" id="val-h">Dům má mít <em>budoucnost</em> i minulost</h2></div>
+			<div class="head__t"><span class="eyebrow">Proč BH Group</span><h2 class="h2" id="val-h">Dům má mít budoucnost i minulost</h2></div>
 			<div class="head__aside"><p class="lead">Hledáme budovy s příběhem a vracíme jim smysl. Historické prvky obnovujeme, technologie doplňujeme tak, aby dům obstál dalších několik desítek let.</p><a class="link" href="o-nas.html">Poznejte nás ${I.arrow}</a></div>
 		</div>
 		${valuesBlock()}
@@ -440,7 +437,7 @@ ${investBand()}
 <section class="sec" aria-labelledby="news-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Aktuálně</span><h2 class="h2" id="news-h">Novinky z <em>BH Group</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Aktuálně</span><h2 class="h2" id="news-h">Novinky z BH Group</h2></div>
 			<div class="head__aside"><p class="lead">Postup na stavbách, dokončené rekonstrukce, nové akvizice a výsledky našich investic.</p><a class="link" href="aktuality.html">Všechny články ${I.arrow}</a></div>
 		</div>
 		${newsCards(NEWS.slice(0, 3))}
@@ -457,12 +454,12 @@ page({
 	desc: 'Aktuálně nabízené developerské projekty BH Group — Vila Aura, Zlíchovské výhledy, Jedlová, Kovářská–Poděbradova a Rezidence Klínovec.',
 	extraHead: LEAFLET_CSS, extraFoot: LEAFLET_JS,
 	body: `
-${phero({ eyebrow: 'Projekty', title: 'Developerské <em>projekty</em>', lead: 'Moderní byty i obnovené činžovní domy v atraktivních lokalitách. U každého projektu najdete vizualizace, dispozice jednotek i možnosti financování.', bg: 'projects-hero.jpg', crumbs: 'Projekty' })}
+${phero({ eyebrow: 'Projekty', title: 'Developerské projekty', lead: 'Moderní byty i obnovené činžovní domy v atraktivních lokalitách. U každého projektu najdete vizualizace, dispozice jednotek i možnosti financování.', bg: 'projects-hero.jpg', crumbs: 'Projekty' })}
 
 <section class="sec" id="nabidka" aria-labelledby="pp-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Portfolio</span><h2 class="h2" id="pp-h">Vyberte si <em>projekt</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Portfolio</span><h2 class="h2" id="pp-h">Vyberte si projekt</h2></div>
 			<div class="head__aside">
 				<p class="lead" data-search-note>Filtrujte podle lokality. Detail Vily Aury máte přímo zde, ostatní projekty mají vlastní web.</p>
 				<div class="chips" role="group" aria-label="Filtr lokality" data-filter="#all-projects">
@@ -480,10 +477,10 @@ ${phero({ eyebrow: 'Projekty', title: 'Developerské <em>projekty</em>', lead: '
 <section class="sec sec--white" aria-labelledby="map-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Mapa projektů</span><h2 class="h2" id="map-h">Kde <em>stavíme</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Mapa projektů</span><h2 class="h2" id="map-h">Kde stavíme</h2></div>
 			<div class="head__aside"><p class="lead">Praha, Plzeň a Krušné hory. Klikněte na značku a přejděte na projekt.</p></div>
 		</div>
-		<div class="map map--tall rv" id="projectsMap" data-projects='${esc(JSON.stringify(PROJECTS.map((p, i) => ({ n: i + 1, name: p.name, loc: p.loc, url: p.url, lat: p.lat, lng: p.lng, internal: !!p.internal, img: p.img }))))}'></div>
+		<div class="map map--tall" id="projectsMap" data-projects='${esc(JSON.stringify(PROJECTS.map((p, i) => ({ n: i + 1, name: p.name, loc: p.loc, url: p.url, lat: p.lat, lng: p.lng, internal: !!p.internal, img: p.img }))))}'></div>
 	</div>
 </section>
 
@@ -492,7 +489,7 @@ ${phero({ eyebrow: 'Projekty', title: 'Developerské <em>projekty</em>', lead: '
 		<div class="split" style="align-items:start">
 			<div class="head__t" style="position:sticky;top:120px">
 				<span class="eyebrow">Otázky</span>
-				<h2 class="h2" id="faq-h">Časté <em>dotazy</em></h2>
+				<h2 class="h2" id="faq-h">Časté dotazy</h2>
 				<p class="lead">Odpovědi na nejčastější dotazy o našich projektech a spolupráci. Nenašli jste odpověď? Napište nám.</p>
 				<div><a class="btn btn--line" href="#kontakt-form">Zeptat se ${I.arrow}</a></div>
 			</div>
@@ -532,7 +529,7 @@ page({
 			<p class="hero__lead">Deset bytů od 1+kk po penthouse v solitérní vile na okraji Prokopského údolí. Vlastní zahrady, šest garážových stání a energetická třída A.</p>
 			<div class="hero__acts"><a class="btn btn--gold" href="#vyber">Volné byty a ceník ${I.arrow}</a><a class="btn btn--light" href="#galerie">Galerie</a></div>
 		</div>
-		<div class="xhero__facts"><div><b>${UNITS.filter((u) => u.st === 'free').length}/10</b><span>volných bytů</span></div><div><b>488 m²</b><span>započitatelné plochy</span></div><div><b>A</b><span>energetická třída</span></div></div>
+		<p class="xhero__facts">${UNITS.filter((u) => u.st === 'free').length} z 10 bytů volných · 488 m² · energetická třída A</p>
 	</div>
 </section>
 
@@ -549,10 +546,10 @@ page({
 <section class="sec sec--white" id="o-projektu" aria-labelledby="op-h">
 	<div class="w">
 		<div class="split split--rev">
-			<div class="split__media split__media--wide rv">${img('aura-g06.jpg', 'Uliční fasáda Vily Aura', 'style="aspect-ratio:4/3"')}</div>
-			<div class="split__body rv">
+			<div class="split__media split__media--wide">${img('aura-g06.jpg', 'Uliční fasáda Vily Aura', 'style="aspect-ratio:4/3"')}</div>
+			<div class="split__body">
 				<span class="eyebrow">O projektu</span>
-				<h2 class="h2" id="op-h">Byty s <em>energií přírody</em></h2>
+				<h2 class="h2" id="op-h">Byty s energií přírody</h2>
 				<p class="lead">Vila Aura je solitérní dům na okraji Prokopského údolí. Byty mají vlastní vstup a dispozice od 1+kk po penthouse, část z nich je řešená jako mezonet.</p>
 				<p class="muted">Dům je navržený jako mimořádně úsporný: podlahové vytápění s tepelným čerpadlem vzduch–voda v každém bytě, fotovoltaika 10,8 kWp na střeše a okna s izolačním trojsklem.</p>
 			</div>
@@ -564,10 +561,10 @@ page({
 <section class="sec" id="vyber" aria-labelledby="vy-h">
 	<div class="w w--wide">
 		<div class="head head--center">
-			<div class="head__t"><span class="eyebrow">Interaktivní vizualizace</span><h2 class="h2" id="vy-h">Vyberte si byt <em>přímo v domě</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Interaktivní vizualizace</span><h2 class="h2" id="vy-h">Vyberte si byt přímo v domě</h2></div>
 			<div class="head__aside"><p class="lead" style="text-align:center">Najeďte na podlaží a klikněte — tabulka níže ukáže jen jeho byty.</p></div>
 		</div>
-		<div class="viz rv is-hint" id="viz">
+		<div class="viz is-hint" id="viz">
 			<div class="viz__stage">
 				${img('p-aura.jpg', 'Vila Aura — výběr podlaží', 'width="1920" height="1280"')}
 				<svg viewBox="0 0 1200 800" preserveAspectRatio="none" role="group" aria-label="Podlaží domu">
@@ -577,7 +574,7 @@ page({
 				</svg>
 				<div class="viz__tip" id="vizTip"></div>
 			</div>
-			<span class="viz__hint"><i></i>Najeďte na patro a vyberte byt</span>
+			<span class="viz__hint">Najeďte na patro a vyberte byt</span>
 			<div class="viz__floors" role="group" aria-label="Podlaží">
 				${['np2', 'np1', 'pp'].map((f) => `<button type="button" data-floor="${f}">${FLOORS[f].split(' –')[0]}<span>${floorCount(f)} volné</span></button>`).join('')}
 			</div>
@@ -605,7 +602,7 @@ page({
 <section class="sec sec--white" id="galerie" aria-labelledby="ga-h">
 	<div class="w w--wide">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Fotogalerie projektu</span><h2 class="h2" id="ga-h">Podívejte se <em>dovnitř</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Fotogalerie projektu</span><h2 class="h2" id="ga-h">Podívejte se dovnitř</h2></div>
 			<div class="head__aside"><p class="lead">Vizualizace exteriéru a interiérů. Světlé materiály, dřevo a velká okna do zahrady.</p></div>
 		</div>
 		<div class="gal" data-gallery>
@@ -618,11 +615,11 @@ page({
 <section class="sec" id="standardy" aria-labelledby="st-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Standardy</span><h2 class="h2" id="st-h">Úsporný dům, <em>který vydrží</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Standardy</span><h2 class="h2" id="st-h">Úsporný dům, který vydrží</h2></div>
 			<div class="head__aside"><div class="energy"><span class="energy__a">A</span><p class="muted small">Průkaz energetické náročnosti budovy — třída A, mimořádně úsporná.</p></div></div>
 		</div>
 		<div class="stds">
-			${[[I.heat, 'Tepelné čerpadlo v každém bytě', 'Podlahové vytápění s vlastním tepelným čerpadlem vzduch–voda. Žádné společné kotelny, žádné rozúčtování.'], [I.sun, 'Fotovoltaika 10,8 kWp', 'Střešní elektrárna snižuje náklady na provoz společných prostor i tepelných čerpadel.'], [I.window, 'Izolační trojskla', 'Velkoformátová okna s trojsklem a venkovními žaluziemi s přípravou na elektrické ovládání.'], [I.door, 'Vlastní vstup', 'Každý byt má samostatný vstup — soukromí jako v rodinném domě, servis jako v rezidenci.'], [I.car, 'Garáž a sklep', 'Šest garážových stání v domě, sklepní kóje ke každému bytu a nabíjení pro elektromobil.'], [I.leaf, 'Zahrady a terasy', 'Přízemní byty mají vlastní zahradu, horní byty terasy. Penthouse střešní terasu 58 m².']].map(([i, t, p], k) => `<div class="std rv" style="--d:${(k % 3) * 0.06}s"><span class="std__i">${i}</span><h3 class="h4">${t}</h3><p>${p}</p></div>`).join('')}
+			${[[I.heat, 'Tepelné čerpadlo v každém bytě', 'Podlahové vytápění s vlastním tepelným čerpadlem vzduch–voda. Žádné společné kotelny, žádné rozúčtování.'], [I.sun, 'Fotovoltaika 10,8 kWp', 'Střešní elektrárna snižuje náklady na provoz společných prostor i tepelných čerpadel.'], [I.window, 'Izolační trojskla', 'Velkoformátová okna s trojsklem a venkovními žaluziemi s přípravou na elektrické ovládání.'], [I.door, 'Vlastní vstup', 'Každý byt má samostatný vstup — soukromí jako v rodinném domě, servis jako v rezidenci.'], [I.car, 'Garáž a sklep', 'Šest garážových stání v domě, sklepní kóje ke každému bytu a nabíjení pro elektromobil.'], [I.leaf, 'Zahrady a terasy', 'Přízemní byty mají vlastní zahradu, horní byty terasy. Penthouse střešní terasu 58 m².']].map(([i, t, p], k) => `<div class="std"><span class="std__i">${i}</span><h3 class="h4">${t}</h3><p>${p}</p></div>`).join('')}
 		</div>
 	</div>
 </section>
@@ -632,13 +629,13 @@ page({
 		<div class="loc">
 			<div class="split__body">
 				<span class="eyebrow">Lokalita</span>
-				<h2 class="h2" id="lo-h">Praha 5 – <em>Stodůlky</em></h2>
+				<h2 class="h2" id="lo-h">Praha 5 – Stodůlky</h2>
 				<p class="lead">Dům stojí v ulici Liběšická, pár minut od Prokopského údolí a jeho vápencových skal. Metro linky B je v docházkové vzdálenosti, do centra Prahy se dostanete za čtvrt hodiny.</p>
 				<ul class="poi">
 					${[[I.tree, 'Prokopské údolí', '5 min pěšky'], [I.metro, 'Metro B Nové Butovice', '12 min pěšky'], [I.school, 'ZŠ a MŠ', '600 m'], [I.cart, 'Obchody a služby', '400 m'], [I.cup, 'Restaurace a kavárny', '8 v okolí'], [I.health, 'Lékař a lékárna', '700 m']].map(([i, t, d]) => `<li><span>${i}${t}</span><b>${d}</b></li>`).join('')}
 				</ul>
 			</div>
-			<div class="map rv" id="auraMap" data-lat="50.0442" data-lng="14.3331"></div>
+			<div class="map" id="auraMap" data-lat="50.0442" data-lng="14.3331"></div>
 		</div>
 	</div>
 </section>
@@ -646,18 +643,18 @@ page({
 <section class="sec" id="financovani" aria-labelledby="fi-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Financování</span><h2 class="h2" id="fi-h">Platební <em>harmonogram</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Financování</span><h2 class="h2" id="fi-h">Platební harmonogram</h2></div>
 			<div class="head__aside"><p class="lead">Jasné splátky navázané na postup výstavby. S hypotékou vám pomohou naši partneři.</p><a class="link" href="#kontakt-form">Konzultace financování ${I.arrow}</a></div>
 		</div>
 		<ol class="plan">
-			<li class="rv"><span class="plan__d">Rezervace</span><span class="plan__v">200 000 Kč</span><p>Podpisem rezervační smlouvy dojde k fixaci kupní ceny. Částka vč. DPH.</p></li>
-			<li class="rv" style="--d:.08s"><span class="plan__d">Smlouva o smlouvě budoucí</span><span class="plan__v">15 % z ceny</span><p>Včetně již zaplacené rezervační zálohy.</p></li>
-			<li class="rv" style="--d:.16s"><span class="plan__d">Po kolaudaci</span><span class="plan__v">85 % z ceny</span><p>Po dokončení výstavby se stáváte majitelem nového bytu.</p></li>
+			<li><span class="plan__d">Rezervace</span><span class="plan__v">200 000 Kč</span><p>Podpisem rezervační smlouvy dojde k fixaci kupní ceny. Částka vč. DPH.</p></li>
+			<li><span class="plan__d">Smlouva o smlouvě budoucí</span><span class="plan__v">15 % z ceny</span><p>Včetně již zaplacené rezervační zálohy.</p></li>
+			<li><span class="plan__d">Po kolaudaci</span><span class="plan__v">85 % z ceny</span><p>Po dokončení výstavby se stáváte majitelem nového bytu.</p></li>
 		</ol>
 	</div>
 </section>
 
-${leadForm('Líbí se vám <em>Vila Aura?</em>', 'Domluvte si prohlídku nebo si nechte poslat ceník a půdorysy. Ozve se vám makléřka projektu.', ['Lucie Benešová', 'Projektová manažerka · Vila Aura'], 'Byt')}`,
+${leadForm('Líbí se vám Vila Aura?', 'Domluvte si prohlídku nebo si nechte poslat ceník a půdorysy. Ozve se vám makléřka projektu.', ['Lucie Benešová', 'Projektová manažerka · Vila Aura'], 'Byt')}`,
 });
 
 /* --- Pro investory ------------------------------------------------------- */
@@ -666,12 +663,12 @@ page({
 	title: 'Pro investory | BH Group',
 	desc: 'Investujte s BH Group do rekonstrukcí činžovních domů a rezidenčních projektů. Vstup od 1 mil. Kč, cílené zhodnocení až 8 % p.a.',
 	body: `
-${phero({ eyebrow: 'Pro investory', title: 'Investujte do domů, <em>které mají příběh</em>', lead: 'Stavíme nemovitosti s respektem k historii a budoucnosti. Připojte se k našim projektům — přímo, nebo přes investiční fond.', bg: 'invest-hero.jpg', crumbs: 'Pro investory' })}
+${phero({ eyebrow: 'Pro investory', title: 'Investujte do domů, které mají příběh', lead: 'Stavíme nemovitosti s respektem k historii a budoucnosti. Připojte se k našim projektům — přímo, nebo přes investiční fond.', bg: 'invest-hero.jpg', crumbs: 'Pro investory' })}
 
 <section class="sec sec--white" aria-labelledby="ik-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Základní ukazatele</span><h2 class="h2" id="ik-h">Výsledky, které <em>můžete ověřit</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Základní ukazatele</span><h2 class="h2" id="ik-h">Výsledky, které můžete ověřit</h2></div>
 			<div class="head__aside"><p class="lead">Naše portfolio roste každý rok. Investoři dostávají pravidelný reporting o každém projektu.</p></div>
 		</div>
 		${kpiBlock([['18', '%', 'průměrný roční výnos dokončených projektů', 'Zhodnocení'], ['2,4', 'mld. Kč', 'hodnota spravovaného majetku', 'Portfolio'], ['27', '', 'dokončených developerských projektů', 'Projekty'], ['340', '+', 'partnerů, kteří nám svěřili prostředky', 'Investoři'], ['12', 'let', 'na trhu s rezidenčními nemovitostmi', 'Zkušenost'], ['97', '%', 'průměrná obsazenost našich budov', 'Obsazenost'], ['1', 'mil. Kč', 'minimální výše investice do fondu', 'Vstup od'], ['6', 'měst', 'kde aktuálně stavíme a rekonstruujeme', 'Lokality']], 'kpis--8')}
@@ -682,13 +679,13 @@ ${phero({ eyebrow: 'Pro investory', title: 'Investujte do domů, <em>které maj�
 <section class="sec" aria-labelledby="how-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Proces</span><h2 class="h2" id="how-h">Jak se stáváte <em>naším investorem</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Proces</span><h2 class="h2" id="how-h">Jak se stáváte naším investorem</h2></div>
 			<div class="head__aside"><p class="lead">Cesta je jednoduchá a přímá. Vedeme vás každým krokem, od prvního setkání až k realizaci výnosů.</p></div>
 		</div>
 		<ol class="how">
-			<li class="rv"><b>01</b><span class="eyebrow">Krok 1</span><h3 class="h3">Seznámení</h3><p>Porozumíme vašim cílům a možnostem. Probereme, jaká forma investice vám vyhovuje.</p></li>
-			<li class="rv" style="--d:.08s"><b>02</b><span class="eyebrow">Krok 2</span><h3 class="h3">Výběr projektu</h3><p>Nabídneme projekty, které odpovídají vaší strategii. Na rozhodnutí máte čas, podklady dostanete předem.</p></li>
-			<li class="rv" style="--d:.16s"><b>03</b><span class="eyebrow">Krok 3</span><h3 class="h3">Realizace</h3><p>Podepíšeme smlouvy a prostředky vstupují do projektu. Pravidelně reportujeme, co se na stavbě děje.</p></li>
+			<li><b>01</b><span class="eyebrow">Krok 1</span><h3 class="h3">Seznámení</h3><p>Porozumíme vašim cílům a možnostem. Probereme, jaká forma investice vám vyhovuje.</p></li>
+			<li><b>02</b><span class="eyebrow">Krok 2</span><h3 class="h3">Výběr projektu</h3><p>Nabídneme projekty, které odpovídají vaší strategii. Na rozhodnutí máte čas, podklady dostanete předem.</p></li>
+			<li><b>03</b><span class="eyebrow">Krok 3</span><h3 class="h3">Realizace</h3><p>Podepíšeme smlouvy a prostředky vstupují do projektu. Pravidelně reportujeme, co se na stavbě děje.</p></li>
 		</ol>
 	</div>
 </section>
@@ -696,10 +693,10 @@ ${phero({ eyebrow: 'Pro investory', title: 'Investujte do domů, <em>které maj�
 <section class="sec sec--dark" aria-labelledby="two-h">
 	<div class="w">
 		<div class="split">
-			<div class="split__media rv">${img('invest-cta.jpg', '')}</div>
-			<div class="split__body rv">
+			<div class="split__media">${img('invest-cta.jpg', '')}</div>
+			<div class="split__body">
 				<span class="eyebrow">Dvě cesty</span>
-				<h2 class="h2" id="two-h">Konkrétní byt, nebo <em>fond SICAV</em></h2>
+				<h2 class="h2" id="two-h">Konkrétní byt, nebo fond SICAV</h2>
 				<p class="lead">Můžete vlastnit konkrétní nemovitost z našich projektů, nebo investovat do portfolia prostřednictvím fondu kvalifikovaných investorů.</p>
 				<ul class="ticks" style="color:#ddd6ca"><li><span><b style="color:#fff">Přímá investice</b> — byt nebo komerční prostor k pronájmu, se správou od nás</span></li><li><span><b style="color:#fff">Fond SICAV</b> — diverzifikace napříč projekty, vstup od 1 mil. Kč</span></li><li><span><b style="color:#fff">Spoluinvestice</b> — pro partnery se zájmem o konkrétní akvizici</span></li></ul>
 				<div><a class="btn btn--gold" href="#kontakt-form">Domluvit schůzku ${I.arrow}</a></div>
@@ -711,14 +708,14 @@ ${phero({ eyebrow: 'Pro investory', title: 'Investujte do domů, <em>které maj�
 <section class="sec" aria-labelledby="ipr-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Portfolio</span><h2 class="h2" id="ipr-h">Projekty, <em>na kterých pracujeme</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Portfolio</span><h2 class="h2" id="ipr-h">Projekty, na kterých pracujeme</h2></div>
 			<div class="head__aside"><a class="link" href="projekty.html">Všechny projekty ${I.arrow}</a></div>
 		</div>
 		<div class="projects">${PROJECTS.slice(0, 3).map((p, i) => projectCard(p, '', i)).join('')}</div>
 	</div>
 </section>
 
-${leadForm('Chcete investovat? <em>Pojďme se potkat.</em>', 'Řekněte nám, co hledáte a s jakým rozpočtem počítáte. Připravíme přehled aktuálních příležitostí.', ['Richard Dvořák', 'CEO'], 'Investice do fondu')}`,
+${leadForm('Chcete investovat? Pojďme se potkat.', 'Řekněte nám, co hledáte a s jakým rozpočtem počítáte. Připravíme přehled aktuálních příležitostí.', ['Richard Dvořák', 'CEO'], 'Investice do fondu')}`,
 });
 
 /* --- O nás ---------------------------------------------------------------- */
@@ -727,16 +724,16 @@ page({
 	title: 'O nás | BH Group',
 	desc: 'BH Group — lidé, kteří rozumějí realitě a staví budoucnost s péčí o minulost.',
 	body: `
-${phero({ eyebrow: 'O nás', title: 'Poznejte <em>nás</em>', lead: 'Lidé, kteří rozumějí realitě a staví budoucnost s péčí o minulost.', bg: 'about-hero.jpg', crumbs: 'O nás' })}
+${phero({ eyebrow: 'O nás', title: 'Poznejte nás', lead: 'Lidé, kteří rozumějí realitě a staví budoucnost s péčí o minulost.', bg: 'about-hero.jpg', crumbs: 'O nás' })}
 
 <section class="sec sec--white" aria-labelledby="svc-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Činnost</span><h2 class="h2" id="svc-h">Co pro vás <em>děláme</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Činnost</span><h2 class="h2" id="svc-h">Co pro vás děláme</h2></div>
 			<div class="head__aside"><p class="lead">Vyhledáváme nemovitosti s potenciálem a vracíme jim smysl.</p></div>
 		</div>
 		<div class="svc">
-			${[['service-1.jpg', 'Revitalizace', 'Obnova historických budov s respektem k jejich původnímu charakteru.'], ['service-2.jpg', 'Financování', 'Příležitosti pro partnery, kteří věří v kvalitní projekty.'], ['service-3.jpg', 'Památková ochrana', 'Každá stavba má svou historii, kterou chceme zachovat.']].map(([f, t, p], i) => `<article class="rv" style="--d:${i * 0.08}s">${img(f, '')}<h3 class="h3">${t}</h3><p>${p}</p></article>`).join('')}
+			${[['service-1.jpg', 'Revitalizace', 'Obnova historických budov s respektem k jejich původnímu charakteru.'], ['service-2.jpg', 'Financování', 'Příležitosti pro partnery, kteří věří v kvalitní projekty.'], ['service-3.jpg', 'Památková ochrana', 'Každá stavba má svou historii, kterou chceme zachovat.']].map(([f, t, p], i) => `<article>${img(f, '')}<h3 class="h3">${t}</h3><p>${p}</p></article>`).join('')}
 		</div>
 	</div>
 </section>
@@ -744,8 +741,8 @@ ${phero({ eyebrow: 'O nás', title: 'Poznejte <em>nás</em>', lead: 'Lidé, kte�
 <section class="sec" aria-labelledby="q-h">
 	<div class="w">
 		<div class="quote">
-			<div class="rv">${img('founders.jpg', 'Zakladatelé BH Group')}</div>
-			<div class="rv" style="--d:.1s">
+			<div>${img('founders.jpg', 'Zakladatelé BH Group')}</div>
+			<div>
 				<span class="eyebrow" id="q-h">Slovo zakladatelů</span>
 				<blockquote style="margin-top:24px">Ukazujeme vám projekty, za kterými si stojíme. A zároveň vám dáváme možnost být jejich součástí — vlastnictvím konkrétní nemovitosti, nebo prostřednictvím našeho investičního fondu.</blockquote>
 				<div class="sigs"><div><b>Jan Novák</b><span>zakladatel a majitel</span></div><div><b>Jiří Novák</b><span>partner a obchodní ředitel</span></div></div>
@@ -757,7 +754,7 @@ ${phero({ eyebrow: 'O nás', title: 'Poznejte <em>nás</em>', lead: 'Lidé, kte�
 <section class="sec sec--dark" aria-labelledby="why-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Výhody</span><h2 class="h2" id="why-h">Proč pracovat <em>s námi</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Výhody</span><h2 class="h2" id="why-h">Proč pracovat s námi</h2></div>
 			<div class="head__aside"><p class="lead">Máme zkušenosti a víme, jak postupovat. Transparentnost a výsledky jsou naším základem.</p></div>
 		</div>
 		${valuesBlock()}
@@ -767,10 +764,10 @@ ${phero({ eyebrow: 'O nás', title: 'Poznejte <em>nás</em>', lead: 'Lidé, kte�
 <section class="sec" aria-labelledby="team-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Tým</span><h2 class="h2" id="team-h">Lidé <em>za projekty</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Tým</span><h2 class="h2" id="team-h">Lidé za projekty</h2></div>
 			<div class="head__aside"><p class="lead">Rozumíme architektuře, historii i tržnímu potenciálu.</p></div>
 		</div>
-		<div class="team">${TEAM.map(([n, r], i) => `<div class="tm rv" style="--d:${(i % 3) * 0.06}s"><div class="avatar">${initials(n)}</div><div><b>${n}</b><span>${r}</span><a href="mailto:info@bhgroup.cz">Napsat e-mail</a></div></div>`).join('')}</div>
+		<div class="team">${TEAM.map(([n, r], i) => `<div class="tm"><div class="avatar">${initials(n)}</div><div><b>${n}</b><span>${r}</span><a href="mailto:info@bhgroup.cz">Napsat e-mail</a></div></div>`).join('')}</div>
 	</div>
 </section>
 
@@ -783,13 +780,13 @@ page({
 	title: 'Aktuality | BH Group',
 	desc: 'Co je u BH Group nového: postup na stavbách, dokončené rekonstrukce, nové akvizice a výsledky investic.',
 	body: `
-${phero({ eyebrow: 'Aktuálně', title: '<em>Aktuality</em>', lead: 'Co je u nás nového: postup na stavbách, dokončené rekonstrukce, nové akvizice a výsledky našich investic.', bg: 'news-2.jpg', crumbs: 'Aktuality' })}
+${phero({ eyebrow: 'Aktuálně', title: 'Aktuality', lead: 'Co je u nás nového: postup na stavbách, dokončené rekonstrukce, nové akvizice a výsledky našich investic.', bg: 'news-2.jpg', crumbs: 'Aktuality' })}
 <section class="sec"><div class="w">
 	<div class="chips" style="margin-bottom:40px" role="group" aria-label="Filtr kategorie" data-nfilter>
 		<button class="chip is-on" type="button" data-f="">Vše</button>${[...new Set(NEWS.map((n) => n.tag))].map((t) => `<button class="chip" type="button" data-f="${t}">${t}</button>`).join('')}
 	</div>
 	<div class="news" id="newsList">${NEWS.map((n, i) => `
-	<article class="ncard rv" style="--d:${(i % 3) * 0.08}s" data-tag="${n.tag}">
+	<article class="ncard" data-tag="${n.tag}">
 		<div class="ncard__img">${img(n.img, '')}</div>
 		<div class="ncard__meta"><b>${n.tag}</b><span>${n.date}</span></div>
 		<h3 class="ncard__t"><a href="aktuality/${n.slug}.html">${n.t}</a></h3>
@@ -816,7 +813,7 @@ ${phero({ eyebrow: `${n.tag} · ${n.date}`, title: n.t, lead: '', bg: n.img, cru
 	<div><a class="link" href="aktuality.html">${I.prev} Zpět na výpis aktualit</a></div>
 </article></div></section>
 <section class="sec"><div class="w">
-	<div class="head"><div class="head__t"><span class="eyebrow">Aktuálně</span><h2 class="h2">Další <em>aktuality</em></h2></div></div>
+	<div class="head"><div class="head__t"><span class="eyebrow">Aktuálně</span><h2 class="h2">Další aktuality</h2></div></div>
 	${newsCards(others)}
 </div></section>`,
 	});
@@ -836,7 +833,7 @@ page({
 	desc: 'Kontaktujte kancelář BH Group — telefon, e-mail, adresa a kontaktní osoby.',
 	extraHead: LEAFLET_CSS, extraFoot: LEAFLET_JS,
 	body: `
-${phero({ eyebrow: 'Kontakt', title: 'Kontaktujte <em>naši kancelář</em>', lead: 'Rádi vás uvidíme osobně. Schůzku domluvíme v kanceláři, přímo na projektu nebo online.', bg: 'invest-2.jpg', crumbs: 'Kontakt' })}
+${phero({ eyebrow: 'Kontakt', title: 'Kontaktujte naši kancelář', lead: 'Rádi vás uvidíme osobně. Schůzku domluvíme v kanceláři, přímo na projektu nebo online.', bg: 'invest-2.jpg', crumbs: 'Kontakt' })}
 <section class="sec sec--white"><div class="w">
 	<div class="contact">
 		<div class="cinfo">
@@ -849,12 +846,12 @@ ${phero({ eyebrow: 'Kontakt', title: 'Kontaktujte <em>naši kancelář</em>', le
 				<div><dt>Otevírací doba</dt><dd class="s">Po–Pá 9:00–17:00, schůzky i mimo tento čas po domluvě</dd></div>
 			</dl>
 		</div>
-		<div class="map rv" id="officeMap" data-lat="50.0755" data-lng="14.4378"></div>
+		<div class="map" id="officeMap" data-lat="50.0755" data-lng="14.4378"></div>
 	</div>
 </div></section>
 <section class="sec"><div class="w">
-	<div class="head"><div class="head__t"><span class="eyebrow">Kontaktní osoby</span><h2 class="h2">Chcete mluvit <em>s někým konkrétním?</em></h2></div><div class="head__aside"><p class="lead">Zkušení profesionálové, kteří vedou strategii, akvizice i prodej.</p></div></div>
-	<div class="team">${TEAM.map(([n, r], i) => `<div class="tm rv" style="--d:${(i % 3) * 0.06}s"><div class="avatar">${initials(n)}</div><div><b>${n}</b><span>${r}</span><a href="tel:+420123456789">+420 123 456 789</a></div></div>`).join('')}</div>
+	<div class="head"><div class="head__t"><span class="eyebrow">Kontaktní osoby</span><h2 class="h2">Chcete mluvit s někým konkrétním?</h2></div><div class="head__aside"><p class="lead">Zkušení profesionálové, kteří vedou strategii, akvizice i prodej.</p></div></div>
+	<div class="team">${TEAM.map(([n, r], i) => `<div class="tm"><div class="avatar">${initials(n)}</div><div><b>${n}</b><span>${r}</span><a href="tel:+420123456789">+420 123 456 789</a></div></div>`).join('')}</div>
 </div></section>
 ${leadForm()}`,
 });
@@ -863,5 +860,5 @@ ${leadForm()}`,
 page({
 	file: '404.html', active: '', solid: true,
 	title: 'Stránka nenalezena | BH Group', desc: '',
-	body: `<section class="sec" style="padding-top:220px;min-height:70vh"><div class="w" style="text-align:center;display:grid;gap:24px;justify-items:center"><span class="eyebrow">404</span><h1 class="h1">Tady nic <em>nestojí</em></h1><p class="lead">Stránka, kterou hledáte, neexistuje. Zkuste některý z našich projektů.</p><a class="btn btn--gold" href="index.html">Zpět na úvod ${I.arrow}</a></div></section>`,
+	body: `<section class="sec" style="padding-top:220px;min-height:70vh"><div class="w" style="text-align:center;display:grid;gap:24px;justify-items:center"><span class="eyebrow">404</span><h1 class="h1">Tady nic nestojí</h1><p class="lead">Stránka, kterou hledáte, neexistuje. Zkuste některý z našich projektů.</p><a class="btn btn--gold" href="index.html">Zpět na úvod ${I.arrow}</a></div></section>`,
 });

@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#16181b">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=mxxcvw1m">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=mxxdj8ql">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
@@ -60,7 +60,7 @@
 			<p class="hero__lead">Deset bytů od 1+kk po penthouse v solitérní vile na okraji Prokopského údolí. Vlastní zahrady, šest garážových stání a energetická třída A.</p>
 			<div class="hero__acts"><a class="btn btn--gold" href="#vyber">Volné byty a ceník <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn btn--light" href="#galerie">Galerie</a></div>
 		</div>
-		<div class="xhero__facts"><div><b>6/10</b><span>volných bytů</span></div><div><b>488 m²</b><span>započitatelné plochy</span></div><div><b>A</b><span>energetická třída</span></div></div>
+		<p class="xhero__facts">6 z 10 bytů volných · 488 m² · energetická třída A</p>
 	</div>
 </section>
 
@@ -77,25 +77,25 @@
 <section class="sec sec--white" id="o-projektu" aria-labelledby="op-h">
 	<div class="w">
 		<div class="split split--rev">
-			<div class="split__media split__media--wide rv"><img src="assets/img/aura-g06.jpg" alt="Uliční fasáda Vily Aura" loading="lazy" decoding="async" style="aspect-ratio:4/3"></div>
-			<div class="split__body rv">
+			<div class="split__media split__media--wide"><img src="assets/img/aura-g06.jpg" alt="Uliční fasáda Vily Aura" loading="lazy" decoding="async" style="aspect-ratio:4/3"></div>
+			<div class="split__body">
 				<span class="eyebrow">O projektu</span>
-				<h2 class="h2" id="op-h">Byty s <em>energií přírody</em></h2>
+				<h2 class="h2" id="op-h">Byty s energií přírody</h2>
 				<p class="lead">Vila Aura je solitérní dům na okraji Prokopského údolí. Byty mají vlastní vstup a dispozice od 1+kk po penthouse, část z nich je řešená jako mezonet.</p>
 				<p class="muted">Dům je navržený jako mimořádně úsporný: podlahové vytápění s tepelným čerpadlem vzduch–voda v každém bytě, fotovoltaika 10,8 kWp na střeše a okna s izolačním trojsklem.</p>
 			</div>
 		</div>
-		<div style="margin-top:clamp(48px,6vw,90px)"><div class="kpis "><div class="kpi rv"><span class="kpi__v"><span data-count="10">10</span></span><span class="kpi__l">bytových jednotek s vlastním vstupem</span></div><div class="kpi rv"><span class="kpi__v"><span data-count="488">488</span><small>m²</small></span><span class="kpi__l">započitatelné plochy</span></div><div class="kpi rv"><span class="kpi__v"><span data-count="6">6</span></span><span class="kpi__l">garážových stání v domě</span></div><div class="kpi rv"><span class="kpi__v"><span data-count="10,8">10,8</span><small>kWp</small></span><span class="kpi__l">fotovoltaika na střeše</span></div></div></div>
+		<div style="margin-top:clamp(48px,6vw,90px)"><div class="kpis "><div class="kpi"><span class="kpi__v">10</span><span class="kpi__l">bytových jednotek s vlastním vstupem</span></div><div class="kpi"><span class="kpi__v">488<small>m²</small></span><span class="kpi__l">započitatelné plochy</span></div><div class="kpi"><span class="kpi__v">6</span><span class="kpi__l">garážových stání v domě</span></div><div class="kpi"><span class="kpi__v">10,8<small>kWp</small></span><span class="kpi__l">fotovoltaika na střeše</span></div></div></div>
 	</div>
 </section>
 
 <section class="sec" id="vyber" aria-labelledby="vy-h">
 	<div class="w w--wide">
 		<div class="head head--center">
-			<div class="head__t"><span class="eyebrow">Interaktivní vizualizace</span><h2 class="h2" id="vy-h">Vyberte si byt <em>přímo v domě</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Interaktivní vizualizace</span><h2 class="h2" id="vy-h">Vyberte si byt přímo v domě</h2></div>
 			<div class="head__aside"><p class="lead" style="text-align:center">Najeďte na podlaží a klikněte — tabulka níže ukáže jen jeho byty.</p></div>
 		</div>
-		<div class="viz rv is-hint" id="viz">
+		<div class="viz is-hint" id="viz">
 			<div class="viz__stage">
 				<img src="assets/img/p-aura.jpg" alt="Vila Aura — výběr podlaží" loading="lazy" decoding="async" width="1920" height="1280">
 				<svg viewBox="0 0 1200 800" preserveAspectRatio="none" role="group" aria-label="Podlaží domu">
@@ -105,7 +105,7 @@
 				</svg>
 				<div class="viz__tip" id="vizTip"></div>
 			</div>
-			<span class="viz__hint"><i></i>Najeďte na patro a vyberte byt</span>
+			<span class="viz__hint">Najeďte na patro a vyberte byt</span>
 			<div class="viz__floors" role="group" aria-label="Podlaží">
 				<button type="button" data-floor="np2">2. NP<span>2 volné</span></button><button type="button" data-floor="np1">1. NP<span>3 volné</span></button><button type="button" data-floor="pp">1. PP<span>1 volné</span></button>
 			</div>
@@ -133,7 +133,7 @@
 <section class="sec sec--white" id="galerie" aria-labelledby="ga-h">
 	<div class="w w--wide">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Fotogalerie projektu</span><h2 class="h2" id="ga-h">Podívejte se <em>dovnitř</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Fotogalerie projektu</span><h2 class="h2" id="ga-h">Podívejte se dovnitř</h2></div>
 			<div class="head__aside"><p class="lead">Vizualizace exteriéru a interiérů. Světlé materiály, dřevo a velká okna do zahrady.</p></div>
 		</div>
 		<div class="gal" data-gallery>
@@ -146,11 +146,11 @@
 <section class="sec" id="standardy" aria-labelledby="st-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Standardy</span><h2 class="h2" id="st-h">Úsporný dům, <em>který vydrží</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Standardy</span><h2 class="h2" id="st-h">Úsporný dům, který vydrží</h2></div>
 			<div class="head__aside"><div class="energy"><span class="energy__a">A</span><p class="muted small">Průkaz energetické náročnosti budovy — třída A, mimořádně úsporná.</p></div></div>
 		</div>
 		<div class="stds">
-			<div class="std rv" style="--d:0s"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3c-2 3 2 4 0 7M12 3c-2 3 2 4 0 7M16 3c-2 3 2 4 0 7M3 14h18v6H3z"/></svg></span><h3 class="h4">Tepelné čerpadlo v každém bytě</h3><p>Podlahové vytápění s vlastním tepelným čerpadlem vzduch–voda. Žádné společné kotelny, žádné rozúčtování.</p></div><div class="std rv" style="--d:0.06s"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><h3 class="h4">Fotovoltaika 10,8 kWp</h3><p>Střešní elektrárna snižuje náklady na provoz společných prostor i tepelných čerpadel.</p></div><div class="std rv" style="--d:0.12s"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg></span><h3 class="h4">Izolační trojskla</h3><p>Velkoformátová okna s trojsklem a venkovními žaluziemi s přípravou na elektrické ovládání.</p></div><div class="std rv" style="--d:0s"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="15" cy="12" r=".8" fill="currentColor"/></svg></span><h3 class="h4">Vlastní vstup</h3><p>Každý byt má samostatný vstup — soukromí jako v rodinném domě, servis jako v rezidenci.</p></div><div class="std rv" style="--d:0.06s"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></svg></span><h3 class="h4">Garáž a sklep</h3><p>Šest garážových stání v domě, sklepní kóje ke každému bytu a nabíjení pro elektromobil.</p></div><div class="std rv" style="--d:0.12s"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7"/></svg></span><h3 class="h4">Zahrady a terasy</h3><p>Přízemní byty mají vlastní zahradu, horní byty terasy. Penthouse střešní terasu 58 m².</p></div>
+			<div class="std"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3c-2 3 2 4 0 7M12 3c-2 3 2 4 0 7M16 3c-2 3 2 4 0 7M3 14h18v6H3z"/></svg></span><h3 class="h4">Tepelné čerpadlo v každém bytě</h3><p>Podlahové vytápění s vlastním tepelným čerpadlem vzduch–voda. Žádné společné kotelny, žádné rozúčtování.</p></div><div class="std"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><h3 class="h4">Fotovoltaika 10,8 kWp</h3><p>Střešní elektrárna snižuje náklady na provoz společných prostor i tepelných čerpadel.</p></div><div class="std"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg></span><h3 class="h4">Izolační trojskla</h3><p>Velkoformátová okna s trojsklem a venkovními žaluziemi s přípravou na elektrické ovládání.</p></div><div class="std"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="15" cy="12" r=".8" fill="currentColor"/></svg></span><h3 class="h4">Vlastní vstup</h3><p>Každý byt má samostatný vstup — soukromí jako v rodinném domě, servis jako v rezidenci.</p></div><div class="std"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></svg></span><h3 class="h4">Garáž a sklep</h3><p>Šest garážových stání v domě, sklepní kóje ke každému bytu a nabíjení pro elektromobil.</p></div><div class="std"><span class="std__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7"/></svg></span><h3 class="h4">Zahrady a terasy</h3><p>Přízemní byty mají vlastní zahradu, horní byty terasy. Penthouse střešní terasu 58 m².</p></div>
 		</div>
 	</div>
 </section>
@@ -160,13 +160,13 @@
 		<div class="loc">
 			<div class="split__body">
 				<span class="eyebrow">Lokalita</span>
-				<h2 class="h2" id="lo-h">Praha 5 – <em>Stodůlky</em></h2>
+				<h2 class="h2" id="lo-h">Praha 5 – Stodůlky</h2>
 				<p class="lead">Dům stojí v ulici Liběšická, pár minut od Prokopského údolí a jeho vápencových skal. Metro linky B je v docházkové vzdálenosti, do centra Prahy se dostanete za čtvrt hodiny.</p>
 				<ul class="poi">
 					<li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22v-6M12 2 6 10h3l-4 6h14l-4-6h3L12 2Z"/></svg>Prokopské údolí</span><b>5 min pěšky</b></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>Metro B Nové Butovice</span><b>12 min pěšky</b></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>ZŠ a MŠ</span><b>600 m</b></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H6.2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>Obchody a služby</span><b>400 m</b></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V8ZM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Restaurace a kavárny</span><b>8 v okolí</b></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Lékař a lékárna</span><b>700 m</b></li>
 				</ul>
 			</div>
-			<div class="map rv" id="auraMap" data-lat="50.0442" data-lng="14.3331"></div>
+			<div class="map" id="auraMap" data-lat="50.0442" data-lng="14.3331"></div>
 		</div>
 	</div>
 </section>
@@ -174,13 +174,13 @@
 <section class="sec" id="financovani" aria-labelledby="fi-h">
 	<div class="w">
 		<div class="head">
-			<div class="head__t"><span class="eyebrow">Financování</span><h2 class="h2" id="fi-h">Platební <em>harmonogram</em></h2></div>
+			<div class="head__t"><span class="eyebrow">Financování</span><h2 class="h2" id="fi-h">Platební harmonogram</h2></div>
 			<div class="head__aside"><p class="lead">Jasné splátky navázané na postup výstavby. S hypotékou vám pomohou naši partneři.</p><a class="link" href="#kontakt-form">Konzultace financování <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 		</div>
 		<ol class="plan">
-			<li class="rv"><span class="plan__d">Rezervace</span><span class="plan__v">200 000 Kč</span><p>Podpisem rezervační smlouvy dojde k fixaci kupní ceny. Částka vč. DPH.</p></li>
-			<li class="rv" style="--d:.08s"><span class="plan__d">Smlouva o smlouvě budoucí</span><span class="plan__v">15 % z ceny</span><p>Včetně již zaplacené rezervační zálohy.</p></li>
-			<li class="rv" style="--d:.16s"><span class="plan__d">Po kolaudaci</span><span class="plan__v">85 % z ceny</span><p>Po dokončení výstavby se stáváte majitelem nového bytu.</p></li>
+			<li><span class="plan__d">Rezervace</span><span class="plan__v">200 000 Kč</span><p>Podpisem rezervační smlouvy dojde k fixaci kupní ceny. Částka vč. DPH.</p></li>
+			<li><span class="plan__d">Smlouva o smlouvě budoucí</span><span class="plan__v">15 % z ceny</span><p>Včetně již zaplacené rezervační zálohy.</p></li>
+			<li><span class="plan__d">Po kolaudaci</span><span class="plan__v">85 % z ceny</span><p>Po dokončení výstavby se stáváte majitelem nového bytu.</p></li>
 		</ol>
 	</div>
 </section>
@@ -188,10 +188,10 @@
 
 <section class="sec" id="kontakt-form" aria-labelledby="lf-h">
 	<div class="w">
-		<div class="lead-box rv">
+		<div class="lead-box">
 			<div class="lead-box__aside on-dark">
 				<span class="eyebrow">Kontakt</span>
-				<h2 class="h2" id="lf-h">Líbí se vám <em>Vila Aura?</em></h2>
+				<h2 class="h2" id="lf-h">Líbí se vám Vila Aura?</h2>
 				<p class="lead">Domluvte si prohlídku nebo si nechte poslat ceník a půdorysy. Ozve se vám makléřka projektu.</p>
 				<ul class="ticks small" style="color:#cfc8bc">
 					<li>Osobní schůzka v kanceláři nebo přímo na stavbě</li>
@@ -236,7 +236,7 @@
 						<div class="field"><label for="f-date">Preferovaný termín</label><input id="f-date" name="date" type="date"></div>
 					</div>
 					<div class="field"><label for="f-msg">Zpráva</label><textarea id="f-msg" name="msg" placeholder="Zajímá vás něco konkrétního?"></textarea></div>
-					<div class="field"><label class="check"><input type="checkbox" name="gdpr" required><span>Souhlasím se <a href="#">zpracováním osobních údajů</a>.</span></label><span class="err">Bez souhlasu vás nemůžeme kontaktovat.</span></div>
+					<div class="field"><label class="check"><input type="checkbox" name="gdpr" required><span>Souhlasím se <a href="https://bh-group.imptest.cz/zpracovani-osobnich-udaju" target="_blank" rel="noopener">zpracováním osobních údajů</a>.</span></label><span class="err">Bez souhlasu vás nemůžeme kontaktovat.</span></div>
 				</fieldset>
 				<div class="done" role="status">
 					<div class="done__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
@@ -259,7 +259,6 @@
 			<div class="foot__brand">
 				<img src="assets/img/logo-light.png" alt="BH Group" loading="lazy">
 				<p>Hledáme nemovitosti s potenciálem a vracíme jim nový život. Stavíme s respektem k historii — v Praze, Plzni a na horách.</p>
-				<div class="social"><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9h3v11H5zM6.5 3.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3.3 0 3.6 2.1 3.6 4.9V20h-3v-5.6c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3V9Z"/></svg></a><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.4 2 10.5 3.6 10.5 6.2V8H8v3.2h2.5V22H14V11.2h2.6L17 8h-3Z"/></svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a></div>
 			</div>
 			<div><h4>Projekty</h4><ul><li><a href="vila-aura.html">Vila Aura</a></li><li><a href="https://zlichovskevyhledy.cz/" target="_blank" rel="noopener">Zlíchovské výhledy</a></li><li><a href="https://jedlova-plzen.cz/" target="_blank" rel="noopener">Bytový dům Jedlová</a></li><li><a href="https://bytykovarska-podebradova.cz/" target="_blank" rel="noopener">Rezidence Kovářská–Poděbradova</a></li><li><a href="https://rezidenceklinovec.cz/" target="_blank" rel="noopener">Rezidence Klínovec</a></li></ul></div>
 			<div><h4>BH Group</h4><ul><li><a href="pro-investory.html">Pro investory</a></li><li><a href="o-nas.html">O nás</a></li><li><a href="aktuality.html">Aktuality</a></li><li><a href="kontakty.html">Kontakt</a></li><li><a href="projekty.html#faq">Časté dotazy</a></li></ul></div>
@@ -272,7 +271,7 @@
 		</div>
 		<div class="foot__bottom">
 			<span>© 2026 BH Group. Všechna práva vyhrazena.</span>
-			<nav><a href="#">Zpracování osobních údajů</a><a href="#">Cookies</a><a href="https://www.impnet.cz/" target="_blank" rel="noopener">Web: IMPnet</a></nav>
+			<nav><a href="https://bh-group.imptest.cz/zpracovani-osobnich-udaju" target="_blank" rel="noopener">Zpracování osobních údajů</a><a href="https://www.impnet.cz/" target="_blank" rel="noopener">Web: IMPnet</a></nav>
 		</div>
 	</div>
 </footer>
@@ -282,6 +281,6 @@
 <div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Galerie"><button class="lb__x" type="button" aria-label="Zavřít" data-lb-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lb__stage"><img alt=""></div><div class="lb__bar"><button type="button" data-lb-prev aria-label="Předchozí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span data-lb-count></span><button type="button" data-lb-next aria-label="Další"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
 <div class="mbar" id="mbar"><a class="btn btn--line" href="tel:+420123456789"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> Zavolat</a><a class="btn btn--gold" href="#vyber">Volné byty</a></div>
 <script>window.UNITS=[{"n":"01","code":"A-01","disp":"1+kk","area":38.4,"price":5900000,"st":"free","floor":"pp","extra":"Předzahrádka 24 m²","img":"aura-g10.jpg","floorName":"1. PP – zahradní byty","stName":"Volný","priceText":"5 900 000 Kč"},{"n":"02","code":"A-02","disp":"2+kk","area":54.7,"price":8200000,"st":"sold","floor":"pp","extra":"Zahrada 61 m²","img":"aura-g09.jpg","floorName":"1. PP – zahradní byty","stName":"Prodáno","priceText":"8 200 000 Kč"},{"n":"03","code":"A-03","disp":"2+kk","area":58.1,"price":8900000,"st":"free","floor":"np1","extra":"Terasa 12 m² + zahrada 48 m²","img":"aura-g09.jpg","floorName":"1. NP","stName":"Volný","priceText":"8 900 000 Kč"},{"n":"04","code":"A-04","disp":"3+kk","area":76.3,"price":11400000,"st":"reserved","floor":"np1","extra":"Terasa 18 m² + zahrada 72 m²","img":"aura-g11.jpg","floorName":"1. NP","stName":"Rezervováno","priceText":"11 400 000 Kč"},{"n":"05","code":"A-05","disp":"3+kk","area":79.8,"price":11900000,"st":"free","floor":"np1","extra":"Terasa 21 m² + zahrada 86 m²","img":"aura-g10.jpg","floorName":"1. NP","stName":"Volný","priceText":"11 900 000 Kč"},{"n":"06","code":"A-06","disp":"4+kk","area":112.5,"price":16800000,"st":"free","floor":"np1","extra":"Mezonet, terasa 26 m²","label":"mezonet","img":"aura-g11.jpg","floorName":"1. NP","stName":"Volný","priceText":"16 800 000 Kč"},{"n":"07","code":"A-07","disp":"3+kk","area":81.2,"price":12600000,"st":"sold","floor":"np2","extra":"Balkon 9 m²","img":"aura-g10.jpg","floorName":"2. NP","stName":"Prodáno","priceText":"12 600 000 Kč"},{"n":"08","code":"A-08","disp":"4+kk","area":98.4,"price":15200000,"st":"free","floor":"np2","extra":"Terasa 31 m²","img":"aura-g09.jpg","floorName":"2. NP","stName":"Volný","priceText":"15 200 000 Kč"},{"n":"09","code":"A-09","disp":"4+kk","area":124.9,"price":null,"st":"free","floor":"np2","extra":"Mezonet, terasa 34 m²","label":"mezonet","img":"aura-g11.jpg","floorName":"2. NP","stName":"Volný","priceText":"Cena na vyžádání"},{"n":"10","code":"A-10","disp":"5+kk","area":148.6,"price":null,"st":"reserved","floor":"np2","extra":"Penthouse, střešní terasa 58 m²","label":"penthouse","img":"aura-g10.jpg","floorName":"2. NP","stName":"Rezervováno","priceText":"Cena na vyžádání"}];</script>
-<script src="assets/js/site.js?v=mxxcvw1m" defer></script>
+<script src="assets/js/site.js?v=mxxdj8ql" defer></script>
 </body>
 </html>
