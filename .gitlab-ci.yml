@@ -1,0 +1,11 @@
+# Statický prototyp — GitLab Pages publikuje složku public/ tak, jak je v repozitáři.
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - echo "Publikuji public/"
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

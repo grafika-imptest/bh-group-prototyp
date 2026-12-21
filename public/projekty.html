@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="cs" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developerské projekty | BH Group</title>
+<meta name="description" content="Aktuálně nabízené developerské projekty BH Group — Vila Aura, Zlíchovské výhledy, Jedlová, Kovářská–Poděbradova a Rezidence Klínovec.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16181b">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=mxxcvw1m">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Přeskočit na obsah</a>
+<header class="nav" id="nav">
+	<div class="w w--wide nav__in">
+		<a class="nav__logo" href="index.html" aria-label="BH Group – úvod">
+			<img class="l-light" src="assets/img/logo-light.png" alt="BH Group" width="640" height="327">
+			<img class="l-dark" src="assets/img/logo.png" alt="" width="640" height="327">
+		</a>
+		<nav class="nav__menu" aria-label="Hlavní navigace">
+			<a href="projekty.html" aria-current="page">Projekty</a><a href="vila-aura.html">Vila Aura</a><a href="pro-investory.html">Pro investory</a><a href="o-nas.html">O nás</a><a href="aktuality.html">Aktuality</a><a href="kontakty.html">Kontakt</a>
+		</nav>
+		<div class="nav__acts">
+			<a class="nav__tel" href="tel:+420123456789"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+420 123 456 789</a>
+			<a class="btn btn--gold btn--sm" href="projekty.html#nabidka">Nabídka bytů</a>
+			<button class="burger" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="oc" data-menu><span></span></button>
+		</div>
+	</div>
+</header>
+<div class="oc" id="oc" aria-hidden="true" inert>
+	<div class="oc__bg" data-menu-close></div>
+	<aside class="oc__panel" role="dialog" aria-modal="true" aria-label="Menu">
+		<div class="oc__top"><img src="assets/img/logo-light.png" alt="BH Group"><button class="oc__close" type="button" aria-label="Zavřít menu" data-menu-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+		<nav class="oc__list" aria-label="Menu"><a href="index.html">Úvod</a><a href="projekty.html">Projekty</a><a href="vila-aura.html">Vila Aura</a><a href="pro-investory.html">Pro investory</a><a href="o-nas.html">O nás</a><a href="aktuality.html">Aktuality</a><a href="kontakty.html">Kontakt</a></nav>
+		<div class="oc__projects">
+			<span class="eyebrow">Projekty v prodeji</span>
+			<a href="vila-aura.html">Vila Aura<span>Praha 5 – Stodůlky</span></a><a href="https://zlichovskevyhledy.cz/" target="_blank" rel="noopener">Zlíchovské výhledy<span>Praha 5 – Zlíchov</span></a><a href="https://jedlova-plzen.cz/" target="_blank" rel="noopener">Bytový dům Jedlová<span>Plzeň</span></a><a href="https://bytykovarska-podebradova.cz/" target="_blank" rel="noopener">Rezidence Kovářská–Poděbradova<span>Plzeň</span></a><a href="https://rezidenceklinovec.cz/" target="_blank" rel="noopener">Rezidence Klínovec<span>Loučná pod Klínovcem</span></a>
+		</div>
+		<div class="oc__foot">
+			<a class="t" href="tel:+420123456789">+420 123 456 789</a>
+			<a class="t" href="mailto:info@bhgroup.cz">info@bhgroup.cz</a>
+		</div>
+	</aside>
+</div>
+<main id="main">
+
+
+<section class="phero">
+	<div class="phero__bg"><img src="assets/img/projects-hero.jpg" alt="" loading="lazy" decoding="async" fetchpriority="high" loading="eager"></div>
+	<div class="w"><div class="phero__in">
+		<ol class="crumbs"><li><a href="index.html">Úvod</a></li><li>Projekty</li></ol>
+		<span class="eyebrow">Projekty</span>
+		<h1 class="h1">Developerské <em>projekty</em></h1>
+		<p class="lead">Moderní byty i obnovené činžovní domy v atraktivních lokalitách. U každého projektu najdete vizualizace, dispozice jednotek i možnosti financování.</p>
+	</div></div>
+</section>
+
+<section class="sec" id="nabidka" aria-labelledby="pp-h">
+	<div class="w">
+		<div class="head">
+			<div class="head__t"><span class="eyebrow">Portfolio</span><h2 class="h2" id="pp-h">Vyberte si <em>projekt</em></h2></div>
+			<div class="head__aside">
+				<p class="lead" data-search-note>Filtrujte podle lokality. Detail Vily Aury máte přímo zde, ostatní projekty mají vlastní web.</p>
+				<div class="chips" role="group" aria-label="Filtr lokality" data-filter="#all-projects">
+					<button class="chip is-on" type="button" data-f="">Vše <b>5</b></button><button class="chip" type="button" data-f="praha">Praha <b>2</b></button><button class="chip" type="button" data-f="plzen">Plzeň <b>2</b></button><button class="chip" type="button" data-f="hory">Hory <b>1</b></button>
+				</div>
+			</div>
+		</div>
+		<div class="projects" id="all-projects">
+			
+<article class="pcard pcard--xl rv" style="--d:0s" data-city="praha">
+	<div class="pcard__img"><img src="assets/img/p-aura.jpg" alt="Vila Aura" loading="lazy" decoding="async" >
+		<div class="pcard__badges"><span class="badge"><i></i>V prodeji</span><span class="badge badge--gold">Nový projekt</span></div>
+	</div>
+	<div class="pcard__body">
+		<span class="pcard__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Liběšická, Praha 5 – Stodůlky</span>
+		<h3 class="pcard__t"><a class="pcard__link" href="vila-aura.html">Vila Aura</a></h3>
+		<p class="pcard__claim">Byty s energií přírody.</p>
+		<p class="muted">Solitérní vila na okraji Prokopského údolí. Deset bytů s vlastním vstupem, zahrady, fotovoltaika a tepelné čerpadlo v každém bytě.</p>
+		<div class="pcard__units"><div><b>6</b><span>volných bytů</span></div><div><b>38–149</b><span>m² plochy</span></div><div><b>5,9 mil.</b><span>Kč — cena od</span></div></div>
+		<div class="pcard__foot">
+			<span class="pcard__ext">Detail projektu</span>
+			<span class="pcard__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+		</div>
+	</div>
+</article>
+			
+<article class="pcard pcard--lg rv" style="--d:0s" data-city="praha">
+	<div class="pcard__img"><img src="assets/img/p-zlichov.jpg" alt="Zlíchovské výhledy" loading="lazy" decoding="async" >
+		<div class="pcard__badges"><span class="badge"><i></i>V prodeji</span></div>
+	</div>
+	<div class="pcard__body">
+		<span class="pcard__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Praha 5 – Zlíchov</span>
+		<h3 class="pcard__t"><a class="pcard__link" href="https://zlichovskevyhledy.cz/" target="_blank" rel="noopener">Zlíchovské výhledy</a></h3>
+		<p class="pcard__claim">Výhled, který si necháte.</p>
+		<p class="muted small">Obnova historické uliční fronty pod Barrandovskými skalami. Původní fasády, nové technologie a byty s výhledem na Vltavu.</p>
+		<div class="pcard__foot">
+			<span class="pcard__ext">Web projektu</span>
+			<span class="pcard__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+		</div>
+	</div>
+</article>
+<article class="pcard pcard--lg rv" style="--d:0.08s" data-city="plzen">
+	<div class="pcard__img"><img src="assets/img/p-jedlova.jpg" alt="Bytový dům Jedlová" loading="lazy" decoding="async" >
+		<div class="pcard__badges"><span class="badge"><i></i>V prodeji</span></div>
+	</div>
+	<div class="pcard__body">
+		<span class="pcard__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jedlová, Plzeň</span>
+		<h3 class="pcard__t"><a class="pcard__link" href="https://jedlova-plzen.cz/" target="_blank" rel="noopener">Bytový dům Jedlová</a></h3>
+		<p class="pcard__claim">Bydlení s charakterem.</p>
+		<p class="muted small">Městský dům s čistou architekturou, který doplňuje stávající zástavbu a nabízí byty s lodžiemi a garážovým stáním.</p>
+		<div class="pcard__foot">
+			<span class="pcard__ext">Web projektu</span>
+			<span class="pcard__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+		</div>
+	</div>
+</article>
+<article class="pcard pcard--lg rv" style="--d:0.16s" data-city="plzen">
+	<div class="pcard__img"><img src="assets/img/p-kovarska.jpg" alt="Rezidence Kovářská–Poděbradova" loading="lazy" decoding="async" >
+		<div class="pcard__badges"><span class="badge"><i></i>V prodeji</span></div>
+	</div>
+	<div class="pcard__body">
+		<span class="pcard__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kovářská / Poděbradova, Plzeň</span>
+		<h3 class="pcard__t"><a class="pcard__link" href="https://bytykovarska-podebradova.cz/" target="_blank" rel="noopener">Rezidence Kovářská–Poděbradova</a></h3>
+		<p class="pcard__claim">Byty v srdci Plzně.</p>
+		<p class="muted small">Nárožní rezidence pár minut od náměstí Republiky. Byty s balkony, komerční parter a podzemní parkování.</p>
+		<div class="pcard__foot">
+			<span class="pcard__ext">Web projektu</span>
+			<span class="pcard__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+		</div>
+	</div>
+</article>
+<article class="pcard pcard--lg rv" style="--d:0s" data-city="hory">
+	<div class="pcard__img"><img src="assets/img/p-klinovec.jpg" alt="Rezidence Klínovec" loading="lazy" decoding="async" >
+		<div class="pcard__badges"><span class="badge"><i></i>V prodeji</span></div>
+	</div>
+	<div class="pcard__body">
+		<span class="pcard__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Háj 104, Loučná pod Klínovcem</span>
+		<h3 class="pcard__t"><a class="pcard__link" href="https://rezidenceklinovec.cz/" target="_blank" rel="noopener">Rezidence Klínovec</a></h3>
+		<p class="pcard__claim">Klid hor. Domov pro život.</p>
+		<p class="muted small">Horské apartmány pod Klínovcem — pro vlastní rekreaci i k pronájmu. Sjezdovky, běžkařské trasy a cyklostezky za domem.</p>
+		<div class="pcard__foot">
+			<span class="pcard__ext">Web projektu</span>
+			<span class="pcard__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+		</div>
+	</div>
+</article>
+		</div>
+	</div>
+</section>
+
+<section class="sec sec--white" aria-labelledby="map-h">
+	<div class="w">
+		<div class="head">
+			<div class="head__t"><span class="eyebrow">Mapa projektů</span><h2 class="h2" id="map-h">Kde <em>stavíme</em></h2></div>
+			<div class="head__aside"><p class="lead">Praha, Plzeň a Krušné hory. Klikněte na značku a přejděte na projekt.</p></div>
+		</div>
+		<div class="map map--tall rv" id="projectsMap" data-projects='[{&quot;n&quot;:1,&quot;name&quot;:&quot;Vila Aura&quot;,&quot;loc&quot;:&quot;Liběšická, Praha 5 – Stodůlky&quot;,&quot;url&quot;:&quot;vila-aura.html&quot;,&quot;lat&quot;:50.0442,&quot;lng&quot;:14.3331,&quot;internal&quot;:true,&quot;img&quot;:&quot;p-aura.jpg&quot;},{&quot;n&quot;:2,&quot;name&quot;:&quot;Zlíchovské výhledy&quot;,&quot;loc&quot;:&quot;Praha 5 – Zlíchov&quot;,&quot;url&quot;:&quot;https://zlichovskevyhledy.cz/&quot;,&quot;lat&quot;:50.0496,&quot;lng&quot;:14.4069,&quot;internal&quot;:false,&quot;img&quot;:&quot;p-zlichov.jpg&quot;},{&quot;n&quot;:3,&quot;name&quot;:&quot;Bytový dům Jedlová&quot;,&quot;loc&quot;:&quot;Jedlová, Plzeň&quot;,&quot;url&quot;:&quot;https://jedlova-plzen.cz/&quot;,&quot;lat&quot;:49.7612,&quot;lng&quot;:13.3995,&quot;internal&quot;:false,&quot;img&quot;:&quot;p-jedlova.jpg&quot;},{&quot;n&quot;:4,&quot;name&quot;:&quot;Rezidence Kovářská–Poděbradova&quot;,&quot;loc&quot;:&quot;Kovářská / Poděbradova, Plzeň&quot;,&quot;url&quot;:&quot;https://bytykovarska-podebradova.cz/&quot;,&quot;lat&quot;:49.7419,&quot;lng&quot;:13.3843,&quot;internal&quot;:false,&quot;img&quot;:&quot;p-kovarska.jpg&quot;},{&quot;n&quot;:5,&quot;name&quot;:&quot;Rezidence Klínovec&quot;,&quot;loc&quot;:&quot;Háj 104, Loučná pod Klínovcem&quot;,&quot;url&quot;:&quot;https://rezidenceklinovec.cz/&quot;,&quot;lat&quot;:50.4222,&quot;lng&quot;:12.9849,&quot;internal&quot;:false,&quot;img&quot;:&quot;p-klinovec.jpg&quot;}]'></div>
+	</div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+	<div class="w">
+		<div class="split" style="align-items:start">
+			<div class="head__t" style="position:sticky;top:120px">
+				<span class="eyebrow">Otázky</span>
+				<h2 class="h2" id="faq-h">Časté <em>dotazy</em></h2>
+				<p class="lead">Odpovědi na nejčastější dotazy o našich projektech a spolupráci. Nenašli jste odpověď? Napište nám.</p>
+				<div><a class="btn btn--line" href="#kontakt-form">Zeptat se <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+			</div>
+			<div class="faq"><details open><summary>Jak dlouho trvá obnova jedné budovy?<i></i></summary><p>Záleží na stavu objektu a na tom, v jakém je památkovém režimu. U běžné rekonstrukce bytového domu počítejte v řádu měsíců, u budov s historickou hodnotou je to obvykle déle — část času zabere příprava projektu a jednání s dotčenými orgány.</p></details><details><summary>Prodáváte i jednotlivé byty?<i></i></summary><p>Ano. U projektů, které jsou ve fázi prodeje, najdete v detailu konkrétní jednotky včetně dispozic a dostupnosti. Pokud je projekt vyprodaný, rádi vás upozorníme, až se uvolní další.</p></details><details><summary>Jak probíhá rezervace jednotky?<i></i></summary><p>Po prohlídce a odsouhlasení podmínek následuje rezervační smlouva, na ni navazuje smlouva o smlouvě budoucí a nakonec kupní smlouva. Celým procesem vás provedeme a všechny dokumenty vám dopředu vysvětlíme.</p></details><details><summary>Pomůžete s financováním?<i></i></summary><p>Sami úvěry neposkytujeme, ale máme zkušenost s tím, co banky u našich projektů potřebují, a umíme vás nasměrovat na partnery, kteří financování řeší denně. Podklady k nemovitosti pro banku připravíme.</p></details><details><summary>Jak vybíráte budovy, do kterých jdete?<i></i></summary><p>Sledujeme lokalitu, technický stav a architektonickou hodnotu. Zajímá nás, jestli má budova příběh, který stojí za zachování, a zda dává smysl i ekonomicky. Každý objekt prochází prověrkou právního stavu a odborným posouzením.</p></details><details><summary>Jaké investiční příležitosti nabízíte?<i></i></summary><p>Pracujeme s nemovitostmi, které mají reálnou hodnotu a potenciál dlouhodobého zhodnocení — činžovní domy k obnově, rezidenční projekty i komerční prostory. Podoba spolupráce se liší podle fáze projektu.</p></details></div>
+		</div>
+	</div>
+</section>
+
+
+<section class="sec" id="kontakt-form" aria-labelledby="lf-h">
+	<div class="w">
+		<div class="lead-box rv">
+			<div class="lead-box__aside on-dark">
+				<span class="eyebrow">Kontakt</span>
+				<h2 class="h2" id="lf-h">Máte zájem? <em>Ozveme se vám.</em></h2>
+				<p class="lead">Vyplňte pár údajů a do jednoho pracovního dne se vám ozve člověk z našeho týmu — ne automat.</p>
+				<ul class="ticks small" style="color:#cfc8bc">
+					<li>Osobní schůzka v kanceláři nebo přímo na stavbě</li>
+					<li>Kompletní podklady k projektu a financování</li>
+					<li>Bez závazku a bez spamu</li>
+				</ul>
+				<div class="person">
+					<div class="avatar">MH</div>
+					<div><b>Marek Horák</b><span>Vedoucí akvizic a prodeje</span><a href="tel:+420123456789">+420 123 456 789</a><a href="mailto:info@bhgroup.cz">info@bhgroup.cz</a></div>
+				</div>
+			</div>
+			<form class="lead-box__form" data-steps novalidate>
+				<ol class="steps" aria-hidden="true"><li class="is-on">Vaše údaje</li><li>Co hledáte</li><li>Firma</li><li>Schůzka</li></ol>
+				<fieldset class="step is-on" style="border:0;padding:0;margin:0">
+					<div class="step__h"><span class="h3">Začněme tím, kdo jste</span><span class="muted small">Krok 1 ze 4</span></div>
+					<div class="field"><label for="f-name">Vaše jméno</label><input id="f-name" name="name" autocomplete="name" required><span class="err">Vyplňte prosím jméno.</span></div>
+					<div class="grid2">
+						<div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required><span class="err">Zadejte platný e-mail.</span></div>
+						<div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="+420"></div>
+					</div>
+				</fieldset>
+				<fieldset class="step" style="border:0;padding:0;margin:0">
+					<div class="step__h"><span class="h3">Co vás zajímá?</span><span class="muted small">Krok 2 ze 4 — podle toho vybereme vhodné příležitosti</span></div>
+					<div class="field"><span>Typ</span><div class="opts"><label class="opt"><input type="radio" name="type" value="Byt" checked><span>Byt</span></label><label class="opt"><input type="radio" name="type" value="Dům"><span>Dům</span></label><label class="opt"><input type="radio" name="type" value="Komerční prostor"><span>Komerční prostor</span></label><label class="opt"><input type="radio" name="type" value="Investice do fondu"><span>Investice do fondu</span></label></div></div>
+					<div class="grid2">
+						<div class="field"><label for="f-proj">Projekt</label><select id="f-proj" name="project"><option value="">Zatím nevím</option><option>Vila Aura</option><option>Zlíchovské výhledy</option><option>Bytový dům Jedlová</option><option>Rezidence Kovářská–Poděbradova</option><option>Rezidence Klínovec</option></select></div>
+						<div class="field"><label for="f-budget">Rozpočet</label><select id="f-budget" name="budget"><option>Nevybráno</option><option>do 5 mil. Kč</option><option>5–15 mil. Kč</option><option>15–50 mil. Kč</option><option>nad 50 mil. Kč</option></select></div>
+					</div>
+				</fieldset>
+				<fieldset class="step" style="border:0;padding:0;margin:0">
+					<div class="step__h"><span class="h3">Zastupujete firmu?</span><span class="muted small">Krok 3 ze 4 — nepovinné, vyplňte, pokud kupujete nebo investujete na firmu</span></div>
+					<div class="field"><label for="f-co">Název firmy</label><input id="f-co" name="company" autocomplete="organization"></div>
+					<div class="grid2">
+						<div class="field"><label for="f-ico">IČO</label><input id="f-ico" name="ico" inputmode="numeric"></div>
+						<div class="field"><label for="f-pos">Vaše pozice</label><input id="f-pos" name="position"></div>
+					</div>
+				</fieldset>
+				<fieldset class="step" style="border:0;padding:0;margin:0">
+					<div class="step__h"><span class="h3">Kde a kdy se potkáme?</span><span class="muted small">Krok 4 ze 4</span></div>
+					<div class="grid2">
+						<div class="field"><label for="f-place">Místo</label><select id="f-place" name="place"><option>Kancelář BH Group</option><option>Přímo na projektu</option><option>Online hovor</option></select></div>
+						<div class="field"><label for="f-date">Preferovaný termín</label><input id="f-date" name="date" type="date"></div>
+					</div>
+					<div class="field"><label for="f-msg">Zpráva</label><textarea id="f-msg" name="msg" placeholder="Zajímá vás něco konkrétního?"></textarea></div>
+					<div class="field"><label class="check"><input type="checkbox" name="gdpr" required><span>Souhlasím se <a href="#">zpracováním osobních údajů</a>.</span></label><span class="err">Bez souhlasu vás nemůžeme kontaktovat.</span></div>
+				</fieldset>
+				<div class="done" role="status">
+					<div class="done__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+					<span class="h3">Děkujeme, máme to.</span>
+					<p class="muted">Ozveme se vám do jednoho pracovního dne. <br>(Prototyp — formulář nic neodesílá.)</p>
+				</div>
+				<div class="form-nav">
+					<button type="button" class="btn btn--line btn--sm" data-prev hidden>Zpět</button>
+					<button type="button" class="btn" data-next style="margin-left:auto">Pokračovat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+				</div>
+			</form>
+		</div>
+	</div>
+</section>
+</main>
+
+<footer class="foot">
+	<div class="w">
+		<div class="foot__top">
+			<div class="foot__brand">
+				<img src="assets/img/logo-light.png" alt="BH Group" loading="lazy">
+				<p>Hledáme nemovitosti s potenciálem a vracíme jim nový život. Stavíme s respektem k historii — v Praze, Plzni a na horách.</p>
+				<div class="social"><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9h3v11H5zM6.5 3.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3.3 0 3.6 2.1 3.6 4.9V20h-3v-5.6c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3V9Z"/></svg></a><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.4 2 10.5 3.6 10.5 6.2V8H8v3.2h2.5V22H14V11.2h2.6L17 8h-3Z"/></svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a></div>
+			</div>
+			<div><h4>Projekty</h4><ul><li><a href="vila-aura.html">Vila Aura</a></li><li><a href="https://zlichovskevyhledy.cz/" target="_blank" rel="noopener">Zlíchovské výhledy</a></li><li><a href="https://jedlova-plzen.cz/" target="_blank" rel="noopener">Bytový dům Jedlová</a></li><li><a href="https://bytykovarska-podebradova.cz/" target="_blank" rel="noopener">Rezidence Kovářská–Poděbradova</a></li><li><a href="https://rezidenceklinovec.cz/" target="_blank" rel="noopener">Rezidence Klínovec</a></li></ul></div>
+			<div><h4>BH Group</h4><ul><li><a href="pro-investory.html">Pro investory</a></li><li><a href="o-nas.html">O nás</a></li><li><a href="aktuality.html">Aktuality</a></li><li><a href="kontakty.html">Kontakt</a></li><li><a href="projekty.html#faq">Časté dotazy</a></li></ul></div>
+			<div><h4>Kontakt</h4><ul>
+				<li class="foot__big"><a href="tel:+420123456789">+420 123 456 789</a></li>
+				<li class="foot__big"><a href="mailto:info@bhgroup.cz">info@bhgroup.cz</a></li>
+				<li>Název ulice 12/123<br>123 45 Název města</li>
+				<li>IČ 123456 · DIČ CZ123456</li>
+			</ul></div>
+		</div>
+		<div class="foot__bottom">
+			<span>© 2026 BH Group. Všechna práva vyhrazena.</span>
+			<nav><a href="#">Zpracování osobních údajů</a><a href="#">Cookies</a><a href="https://www.impnet.cz/" target="_blank" rel="noopener">Web: IMPnet</a></nav>
+		</div>
+	</div>
+</footer>
+<div class="proto"><i></i>Prototyp<span>&nbsp;· šablona Brave Development · obsah a ceny ilustrativní</span></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="assets/js/site.js?v=mxxcvw1m" defer></script>
+</body>
+</html>

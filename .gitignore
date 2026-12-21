@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+Thumbs.db
+# nepoužitá kopie obrázku
+public/assets/img/contact-hero.jpg
